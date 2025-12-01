@@ -12,7 +12,7 @@ const Header: React.FC = () => {
           <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
             SlideGenius <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-medium uppercase tracking-wider border border-indigo-100">Beta</span>
           </h1>
-          <p className="text-xs text-slate-500">PDF to PowerPoint Converter</p>
+          <p className="text-xs text-slate-500">Personal Tool by William Cruz</p>
         </div>
       </div>
       

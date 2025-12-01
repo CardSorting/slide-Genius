@@ -29,7 +29,7 @@ const SlidePreview: React.FC<SlidePreviewProps> = ({ slide, index }) => {
           </ul>
 
           <div className="mt-auto flex justify-between items-end pt-4 border-t border-slate-100">
-            <span className="text-xs text-slate-400 font-semibold">SlideGenius</span>
+            <span className="text-xs text-slate-400 font-semibold">William Cruz</span>
             <span className="text-xs text-slate-400">{index + 1}</span>
           </div>
         </div>
