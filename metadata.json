@@ -1,0 +1,5 @@
+{
+  "name": "SlideGenius",
+  "description": "Convert PDF documents into editable PowerPoint presentations instantly using Gemini AI.",
+  "requestFramePermissions": []
+}
