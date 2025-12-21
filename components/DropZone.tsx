@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { Upload, FileText, AlertCircle } from "lucide-react";
+import { Upload, FileText, AlertCircle, Image as ImageIcon } from "lucide-react";
 
 interface DropZoneProps {
   onFileAccepted: (file: File) => void;
@@ -22,13 +22,16 @@ const DropZone: React.FC<DropZoneProps> = ({ onFileAccepted, isLoading }) => {
 
   const validateAndAccept = useCallback((file: File) => {
     setError(null);
-    if (file.type !== "application/pdf") {
-      setError("Please upload a valid PDF file.");
+    const validTypes = ["application/pdf", "image/jpeg", "image/png"];
+    
+    if (!validTypes.includes(file.type)) {
+      setError("Please upload a PDF document or an Image (JPEG/PNG).");
       return;
     }
-    // Limit to ~20MB for browser performance sanity, though Gemini supports more
+    
+    // Limit to ~20MB for browser performance sanity
     if (file.size > 20 * 1024 * 1024) {
-      setError("File size is too large. Please upload a PDF under 20MB.");
+      setError("File size is too large. Please upload a file under 20MB.");
       return;
     }
     onFileAccepted(file);
@@ -77,7 +80,7 @@ const DropZone: React.FC<DropZoneProps> = ({ onFileAccepted, isLoading }) => {
     >
       <input
         type="file"
-        accept="application/pdf"
+        accept="application/pdf,image/jpeg,image/png"
         onChange={handleInputChange}
         disabled={isLoading}
         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
@@ -87,24 +90,32 @@ const DropZone: React.FC<DropZoneProps> = ({ onFileAccepted, isLoading }) => {
         {isLoading ? (
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
         ) : (
-          <Upload className={`w-10 h-10 ${isDragOver ? "text-indigo-600" : "text-slate-400 group-hover:text-indigo-500"}`} />
+          <div className="flex gap-1">
+             <Upload className={`w-10 h-10 ${isDragOver ? "text-indigo-600" : "text-slate-400 group-hover:text-indigo-500"}`} />
+          </div>
         )}
       </div>
 
       <h3 className="text-xl font-semibold text-slate-800 mb-2">
-        {isLoading ? "Analyzing Document..." : "Upload your PDF"}
+        {isLoading ? "Processing File..." : "Upload File"}
       </h3>
       
       <p className="text-slate-500 max-w-sm mb-6">
         {isLoading
-          ? "Gemini is reading your file and generating slides. This may take a minute."
-          : "Drag and drop your PDF here, or click to browse. We'll convert it into a presentation instantly."}
+          ? "Gemini is analyzing your content. This may take a moment."
+          : "Drag & drop a PDF to generate slides, or an Image to edit it with AI."}
       </p>
 
       {!isLoading && (
-        <div className="flex items-center gap-2 px-4 py-2 bg-white rounded-lg border border-slate-200 shadow-sm text-sm text-slate-600">
-          <FileText className="w-4 h-4 text-indigo-500" />
-          <span>Supports PDF up to 20MB</span>
+        <div className="flex gap-3 justify-center">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-white rounded-md border border-slate-200 shadow-sm text-xs text-slate-600">
+                <FileText className="w-3.5 h-3.5 text-indigo-500" />
+                <span>PDF to Slides</span>
+            </div>
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-white rounded-md border border-slate-200 shadow-sm text-xs text-slate-600">
+                <ImageIcon className="w-3.5 h-3.5 text-purple-500" />
+                <span>Image Editor</span>
+            </div>
         </div>
       )}
 

@@ -16,6 +16,8 @@ export enum AppState {
   ERROR = 'ERROR'
 }
 
+export type PresentationStyle = 'creative' | 'elementary' | 'professional' | 'academic';
+
 // Global definition for the PptxGenJS library loaded via script tag
 declare global {
   interface Window {
